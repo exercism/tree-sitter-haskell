@@ -276,15 +276,9 @@ a = [a|
 --------------------------------------------------------------------------------
 
 (haskell
-  (declarations
-    (bind
-      (variable)
-      (match
-        (quasiquote
-          (quoter
-            (variable))
-          (quasiquote_body)
-          (MISSING "|]"))))))
+  (ERROR
+    (variable)
+    (variable)))
 
 ================================================================================
 th: do block top level splice
@@ -658,3 +652,23 @@ th: top-level expression splice with negation
       (negation
         (literal
           (integer))))))
+
+================================================================================
+th: list comprehension without spaces
+================================================================================
+
+a = [x|x<-xs]
+
+--------------------------------------------------------------------------------
+
+(haskell
+  (declarations
+    (bind
+      (variable)
+      (match
+        (list_comprehension
+          (variable)
+          (qualifiers
+            (generator
+              (variable)
+              (variable))))))))

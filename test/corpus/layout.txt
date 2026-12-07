@@ -3403,3 +3403,46 @@ a = a
               (variable)
               (comment)
               (variable))))))))
+
+================================================================================
+layout: tab indentation
+================================================================================
+
+f x
+	| x = 1
+	| otherwise = 2
+  where y = 3
+		
+g = 4
+
+--------------------------------------------------------------------------------
+
+(haskell
+  (declarations
+    (function
+      (variable)
+      (patterns
+        (variable))
+      (match
+        (guards
+          (boolean
+            (variable)))
+        (literal
+          (integer)))
+      (match
+        (guards
+          (boolean
+            (variable)))
+        (literal
+          (integer)))
+      (local_binds
+        (bind
+          (variable)
+          (match
+            (literal
+              (integer))))))
+    (bind
+      (variable)
+      (match
+        (literal
+          (integer))))))

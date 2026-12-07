@@ -2319,10 +2319,18 @@ static Symbol qualified_op(Env *env) {
 /**
  * Detect the start of a quasiquote: An opening bracket followed by an optional varid and a vertical bar, all without
  * whitespace in between.
+ *
+ * Without the QuasiQuotes extension, `[x|x<-xs]` is a list comprehension, so this also requires a closing `|]` (or
+ * `⟧`) later in the file.
  */
 static bool is_qq_start(Env *env) {
   uint32_t end = advance_while(env, 1, quoter_char);
-  return char_at(env, end, '|');
+  if (!char_at(env, end, '|')) return false;
+  for (uint32_t i = end + 1;; i++) {
+    int32_t c = peek(env, i);
+    if (c == 0x27e7 || (c == '|' && char_at(env, i + 1, ']'))) return true;
+    if (is_eof(env)) return false;
+  }
 }
 
 /**

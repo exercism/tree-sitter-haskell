@@ -12803,7 +12803,7 @@
   "extras": [
     {
       "type": "PATTERN",
-      "value": "\\p{Zs}"
+      "value": "[\\p{Zs}\\t]"
     },
     {
       "type": "PATTERN",
